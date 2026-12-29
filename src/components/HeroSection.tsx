@@ -98,16 +98,16 @@ export function HeroSection({ ready, onOpenBooking, onNavigate }: HeroSectionPro
 
           <div className="hero__quick-meta hero__fade">
             <div>
+              <div className="hero__quick-val">333K</div>
+              <div className="mono-label">Views / 30d</div>
+            </div>
+            <div>
               <div className="hero__quick-val">3,216</div>
               <div className="mono-label">Followers</div>
             </div>
             <div>
-              <div className="hero__quick-val">36</div>
-              <div className="mono-label">Posts</div>
-            </div>
-            <div>
-              <div className="hero__quick-val">ID</div>
-              <div className="mono-label">{PROFILE.location}</div>
+              <div className="hero__quick-val">45</div>
+              <div className="mono-label">Brands</div>
             </div>
           </div>
         </div>

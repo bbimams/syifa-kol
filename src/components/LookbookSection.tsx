@@ -65,7 +65,7 @@ export function LookbookSection() {
             href={item.href}
             target="_blank"
             rel="noreferrer"
-            className={`look-card look-card--${item.span}`}
+            className="look-card look-card--half"
           >
             <div className="look-card__frame">
               <img

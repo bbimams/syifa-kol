@@ -37,6 +37,7 @@ export function ProfileSection() {
       counters?.forEach((node) => {
         const target = Number(node.dataset.target || '0');
         const suffix = node.dataset.suffix || '';
+        const decimals = Number(node.dataset.decimals || '0');
         const obj = { val: 0 };
         gsap.to(obj, {
           val: target,
@@ -48,9 +49,30 @@ export function ProfileSection() {
             once: true,
           },
           onUpdate: () => {
-            node.textContent = `${Math.round(obj.val).toLocaleString('en-US')}${suffix}`;
+            node.textContent =
+              decimals > 0
+                ? `${obj.val.toFixed(decimals)}${suffix}`
+                : `${Math.round(obj.val).toLocaleString('en-US')}${suffix}`;
           },
         });
+      });
+
+      sectionRef.current?.querySelectorAll<HTMLElement>('[data-bar]').forEach((bar) => {
+        const pct = Number(bar.dataset.bar || '0');
+        gsap.fromTo(
+          bar,
+          { scaleX: 0 },
+          {
+            scaleX: pct / 100,
+            duration: 0.9,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: bar,
+              start: 'top 88%',
+              once: true,
+            },
+          },
+        );
       });
     }, sectionRef);
 
@@ -80,7 +102,7 @@ export function ProfileSection() {
         <div className="profile__text-col">
           <p className="profile__statement profile__anim">{PROFILE.aboutStatement}</p>
           <p className="profile__bio profile__anim">
-            Aktif berbagi foto dan cerita harian lewat{' '}
+            Berdomisili di {PROFILE.location}. Aktif berbagi konten lewat Instagram{' '}
             <a
               href={PROFILE.instagramUrl}
               target="_blank"
@@ -88,8 +110,17 @@ export function ProfileSection() {
               className="inline-ig-link"
             >
               {PROFILE.handle}
+            </a>{' '}
+            dan TikTok{' '}
+            <a
+              href={PROFILE.tiktokUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-ig-link"
+            >
+              {PROFILE.tiktokHandle}
             </a>
-            , mulai dari padu padan hijab, sesi foto studio, sampai kunjungan kafe.
+            , mulai dari ulasan beauty, padu padan fashion, sampai kunjungan kafe.
           </p>
 
           <div className="profile__tags profile__anim">
@@ -98,6 +129,51 @@ export function ProfileSection() {
                 {niche}
               </span>
             ))}
+          </div>
+
+          {/* Real Audience Demographics from IG Insights */}
+          <div className="demographics profile__anim">
+            <div className="demographics__col">
+              <div className="mono-label" style={{ marginBottom: '0.75rem' }}>
+                Gender Audiens
+              </div>
+              {PROFILE.demographics.gender.map((item) => (
+                <div key={item.label} className="demo-row">
+                  <div className="demo-row__top">
+                    <span>{item.label}</span>
+                    <span className="mono-label">{item.display}</span>
+                  </div>
+                  <div className="demo-row__track">
+                    <span
+                      className="demo-row__fill"
+                      data-bar={item.percent}
+                      style={{ transform: `scaleX(${item.percent / 100})` }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="demographics__col">
+              <div className="mono-label" style={{ marginBottom: '0.75rem' }}>
+                Rentang Usia
+              </div>
+              {PROFILE.demographics.age.slice(0, 4).map((item) => (
+                <div key={item.label} className="demo-row">
+                  <div className="demo-row__top">
+                    <span>{item.label}</span>
+                    <span className="mono-label">{item.display}</span>
+                  </div>
+                  <div className="demo-row__track">
+                    <span
+                      className="demo-row__fill"
+                      data-bar={item.percent}
+                      style={{ transform: `scaleX(${item.percent / 100})` }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -109,6 +185,7 @@ export function ProfileSection() {
               className="stat-card__value"
               data-target={stat.value}
               data-suffix={stat.suffix}
+              data-decimals={stat.decimals || 0}
             >
               {stat.display}
             </div>

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { PROCESS_STEPS, RATE_PACKAGES } from '../data/portfolio';
+import { PROCESS_STEPS, RATE_NOTES, RATE_PACKAGES } from '../data/portfolio';
 import { gsap, prefersReducedMotion } from '../lib/motion';
 
 interface ProcessRatesSectionProps {
@@ -30,7 +30,7 @@ export function ProcessRatesSection({ onOpenBooking }: ProcessRatesSectionProps)
         y: 22,
         opacity: 0,
         duration: 0.75,
-        stagger: 0.08,
+        stagger: 0.06,
         ease: 'power3.out',
         scrollTrigger: {
           trigger: '.rates__list',
@@ -63,12 +63,23 @@ export function ProcessRatesSection({ onOpenBooking }: ProcessRatesSectionProps)
               </li>
             ))}
           </ol>
+
+          <div className="rate-notes">
+            <div className="mono-label" style={{ marginBottom: '0.65rem' }}>
+              Ketentuan Kerja Sama
+            </div>
+            <ul className="rate-notes__list">
+              {RATE_NOTES.map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <div className="process__right">
           <div className="rates__head">
-            <span className="mono-label">Collaboration Packages</span>
-            <span className="mono-label">2026 Rate Card</span>
+            <span className="mono-label">Rate Card 2026</span>
+            <span className="mono-label">IG &amp; TikTok</span>
           </div>
 
           <div className="rates__list">
@@ -76,20 +87,20 @@ export function ProcessRatesSection({ onOpenBooking }: ProcessRatesSectionProps)
               <button
                 key={pkg.code}
                 type="button"
-                className="rate-card"
+                className={`rate-card ${pkg.featured ? 'rate-card--featured' : ''}`}
                 onClick={() => onOpenBooking(pkg.name)}
               >
                 <div style={{ textAlign: 'left' }}>
                   <div className="mono-label" style={{ marginBottom: '0.35rem' }}>
-                    {pkg.code}
+                    {pkg.platform}
+                    {pkg.featured ? ' · Paket Favorit' : ''}
                   </div>
                   <div className="rate-card__name">{pkg.name}</div>
                   <div className="rate-card__desc">{pkg.deliverables}</div>
                 </div>
                 <div className="rate-card__price">
-                  {pkg.priceLabel}
-                  <br />
-                  <span style={{ opacity: 0.72 }}>Inquire ↗</span>
+                  <span className="rate-card__amount">{pkg.priceLabel}</span>
+                  <span style={{ opacity: 0.72 }}>Book ↗</span>
                 </div>
               </button>
             ))}

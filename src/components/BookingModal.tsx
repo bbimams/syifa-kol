@@ -35,7 +35,7 @@ export function BookingModal({ open, presetPackage, onClose }: BookingModalProps
 
   const composeMessage = () =>
     [
-      `Halo ${PROFILE.name}, saya ingin diskusi kolaborasi.`,
+      `Halo ${PROFILE.name}, saya ingin diskusi kerja sama.`,
       `Brand: ${brandName || '-'}`,
       `Email: ${contactEmail || '-'}`,
       `Paket: ${selectedPkg}`,

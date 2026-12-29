@@ -887,13 +887,17 @@ button:focus-visible .roll__char {
 }
 
 .logo-marquee__img {
-  height: 2.25rem;
+  height: 2.35rem;
   width: auto;
-  opacity: 0.8;
-  transition: opacity 0.25s ease;
+  max-width: 10.5rem;
+  object-fit: contain;
+  filter: grayscale(1) contrast(1.25) brightness(0.38);
+  opacity: 0.78;
+  transition: filter 0.3s ease, opacity 0.3s ease;
 }
 
-.logo-marquee:hover .logo-marquee__img {
+.logo-marquee__img:hover {
+  filter: none;
   opacity: 1;
 }
 
@@ -941,6 +945,120 @@ button:focus-visible .roll__char {
   width: auto;
   max-width: 100%;
   object-fit: contain;
+}
+
+.brand-card__logo--real {
+  height: 2.65rem;
+  max-width: 11rem;
+  filter: grayscale(1) contrast(1.25) brightness(0.38);
+  opacity: 0.88;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.brand-card:hover .brand-card__logo--real {
+  filter: none;
+  opacity: 1;
+}
+
+.brand-card__wordmark {
+  font-family: var(--font-sans);
+  font-size: clamp(1.15rem, 1.4vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  color: var(--ink);
+}
+
+.brand-directory {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(var(--ink-rgb), 0.16);
+}
+
+.brand-directory__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand-directory__grid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem var(--grid-gutter);
+}
+
+.brand-directory__title {
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.16);
+  color: var(--umber);
+}
+
+.brand-directory__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+  color: rgba(var(--ink-rgb), 0.88);
+}
+
+@media (max-width: 860px) {
+  .brand-directory__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Demographics inside Profile Section */
+.demographics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(var(--ink-rgb), 0.14);
+}
+
+.demo-row {
+  margin-bottom: 0.75rem;
+}
+
+.demo-row:last-child {
+  margin-bottom: 0;
+}
+
+.demo-row__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.35rem;
+  font-size: 0.92rem;
+}
+
+.demo-row__track {
+  height: 4px;
+  width: 100%;
+  border-radius: 999px;
+  background-color: rgba(var(--taupe-rgb), 0.32);
+  overflow: hidden;
+}
+
+.demo-row__fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background-color: var(--umber);
+  transform-origin: left;
+  will-change: transform;
+}
+
+@media (max-width: 600px) {
+  .demographics {
+    grid-template-columns: 1fr;
+  }
 }
 
 .brand-card__bottom {
@@ -1291,25 +1409,75 @@ button:focus-visible .roll__char {
   border-color: var(--umber);
 }
 
+.rate-card--featured {
+  background-color: var(--cream);
+  border-color: var(--umber);
+}
+
 .rate-card__name {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: -0.015em;
   margin-bottom: 0.25rem;
 }
 
 .rate-card__desc {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: rgba(var(--ink-rgb), 0.78);
 }
 
 .rate-card__price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   text-transform: uppercase;
   text-align: right;
   color: var(--umber);
   white-space: nowrap;
+}
+
+.rate-card__amount {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.rate-notes {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(var(--ink-rgb), 0.16);
+}
+
+.rate-notes__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: rgba(var(--ink-rgb), 0.85);
+}
+
+.rate-notes__list li {
+  padding-left: 1rem;
+  position: relative;
+}
+
+.rate-notes__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 0.35rem;
+  height: 1px;
+  background-color: var(--umber);
 }
 
 @media (max-width: 1024px) {

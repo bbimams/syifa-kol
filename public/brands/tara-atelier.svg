@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" fill="none">
-  <polygon points="18,12 29,34 7,34" stroke="#1F1F1D" stroke-width="1.75" fill="none"/>
-  <line x1="12.5" y1="26" x2="23.5" y2="26" stroke="#1F1F1D" stroke-width="1.5"/>
-  <text x="42" y="28" fill="#1F1F1D" font-family="Inter Display, Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="18" letter-spacing="0.18em">TARA</text>
-  <text x="118" y="28" fill="#1F1F1D" font-family="Azeret Mono, monospace" font-size="8.5" letter-spacing="0.14em">ATELIER</text>
-</svg>

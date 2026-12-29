@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" fill="none">
-  <path d="M18 12v24M9 24h18" stroke="#1F1F1D" stroke-width="1.75"/>
-  <circle cx="18" cy="24" r="5" fill="#1F1F1D"/>
-  <text x="42" y="29" fill="#1F1F1D" font-family="Inter Display, Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="19" letter-spacing="-0.02em">luma</text>
-  <text x="93" y="29" fill="#1F1F1D" font-family="Inter Display, Helvetica Neue, Arial, sans-serif" font-weight="400" font-size="19" letter-spacing="-0.02em">skin</text>
-  <text x="133" y="22" fill="#1F1F1D" font-family="Azeret Mono, monospace" font-size="7" letter-spacing="0.06em">LAB</text>
-</svg>

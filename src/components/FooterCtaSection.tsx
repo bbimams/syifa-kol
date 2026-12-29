@@ -83,10 +83,16 @@ export function FooterCtaSection({ onOpenBooking }: FooterCtaSectionProps) {
       </div>
 
       <div className="footer-cta__bottom mono-label">
-        <span>{PROFILE.name} © 2026</span>
+        <span>{PROFILE.name} © 2026 · {PROFILE.location}</span>
         <div className="footer-cta__links">
+          <a href={`https://wa.me/${PROFILE.whatsappNumber}`} target="_blank" rel="noreferrer">
+            {PROFILE.whatsappDisplay} ↗
+          </a>
           <a href={PROFILE.instagramUrl} target="_blank" rel="noreferrer">
-            Instagram ({PROFILE.handle}) ↗
+            IG {PROFILE.handle} ↗
+          </a>
+          <a href={PROFILE.tiktokUrl} target="_blank" rel="noreferrer">
+            TikTok {PROFILE.tiktokHandle} ↗
           </a>
           <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
         </div>

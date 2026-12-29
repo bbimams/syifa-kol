@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" fill="none">
-  <circle cx="18" cy="24" r="11" stroke="#1F1F1D" stroke-width="1.75"/>
-  <path d="M18 15c3.5 3.5 3.5 14.5 0 18-3.5-3.5-3.5-14.5 0-18Z" stroke="#1F1F1D" stroke-width="1.5"/>
-  <text x="42" y="23" fill="#1F1F1D" font-family="Inter Display, Helvetica Neue, Arial, sans-serif" font-weight="800" font-size="16" letter-spacing="0.06em">NARA</text>
-  <text x="42" y="36" fill="#1F1F1D" font-family="Azeret Mono, monospace" font-size="8.5" letter-spacing="0.2em">BOTANICAL</text>
-</svg>

@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ALL_BRAND_GROUPS,
   BRAND_CATEGORIES,
   BRAND_COLLABORATIONS,
+  REAL_BRAND_LOGOS,
   type BrandCategory,
   type BrandCollaboration,
 } from '../data/portfolio';
@@ -16,6 +18,7 @@ export function BrandsSection({ onSelectBrand }: BrandsSectionProps) {
   const trackARef = useRef<HTMLDivElement>(null);
   const trackBRef = useRef<HTMLDivElement>(null);
   const [activeCategory, setActiveCategory] = useState<BrandCategory>('All');
+  const [showAllBrands, setShowAllBrands] = useState(false);
 
   const filteredBrands = useMemo(() => {
     if (activeCategory === 'All') return BRAND_COLLABORATIONS;
@@ -29,7 +32,7 @@ export function BrandsSection({ onSelectBrand }: BrandsSectionProps) {
       if (trackARef.current && trackBRef.current) {
         gsap.to([trackARef.current, trackBRef.current], {
           xPercent: -100,
-          duration: 30,
+          duration: 32,
           ease: 'none',
           repeat: -1,
         });
@@ -59,27 +62,29 @@ export function BrandsSection({ onSelectBrand }: BrandsSectionProps) {
           <h2 className="brands__heading brands__anim">Brands Collaborated</h2>
         </div>
         <p className="brands__lead brands__anim">
-          Klik logo untuk melihat ringkasan kampanye.
+          45 brand dan campaign lintas beauty, F&amp;B, spa, retail, serta event. Klik kartu
+          untuk melihat ringkasan kerja sama.
         </p>
       </div>
 
-      {/* Continuous GSAP Logo Marquee */}
+      {/* Real Official Brand Logo Marquee */}
       <div className="logo-marquee" aria-label="Brand logos strip">
         <div ref={trackARef} className="logo-marquee__track">
-          {BRAND_COLLABORATIONS.map((brand) => (
+          {REAL_BRAND_LOGOS.map((brand) => (
             <img
-              key={`a-${brand.id}`}
-              src={brand.logo}
+              key={`a-${brand.name}`}
+              src={brand.src}
               alt={brand.name}
+              title={brand.name}
               className="logo-marquee__img"
             />
           ))}
         </div>
         <div ref={trackBRef} className="logo-marquee__track" aria-hidden="true">
-          {BRAND_COLLABORATIONS.map((brand) => (
+          {REAL_BRAND_LOGOS.map((brand) => (
             <img
-              key={`b-${brand.id}`}
-              src={brand.logo}
+              key={`b-${brand.name}`}
+              src={brand.src}
               alt=""
               className="logo-marquee__img"
             />
@@ -103,7 +108,7 @@ export function BrandsSection({ onSelectBrand }: BrandsSectionProps) {
         ))}
       </div>
 
-      {/* Interactive Brand Logo Grid */}
+      {/* Featured 10 Real Campaigns */}
       <div className="brands__grid">
         {filteredBrands.map((brand) => (
           <button
@@ -118,11 +123,15 @@ export function BrandsSection({ onSelectBrand }: BrandsSectionProps) {
             </div>
 
             <div className="brand-card__logo-wrap">
-              <img
-                src={brand.logo}
-                alt={`Logo ${brand.name}`}
-                className="brand-card__logo"
-              />
+              {brand.logo ? (
+                <img
+                  src={brand.logo}
+                  alt={`Logo ${brand.name}`}
+                  className="brand-card__logo brand-card__logo--real"
+                />
+              ) : (
+                <span className="brand-card__wordmark">{brand.name}</span>
+              )}
             </div>
 
             <div className="brand-card__bottom">
@@ -133,9 +142,33 @@ export function BrandsSection({ onSelectBrand }: BrandsSectionProps) {
         ))}
       </div>
 
-      <div className="brands__note mono-label">
-        <span>* Slot logo contoh</span>
-        <span>{filteredBrands.length} Partners</span>
+      {/* Expandable Full 45 Brand Directory */}
+      <div className="brand-directory">
+        <div className="brand-directory__bar">
+          <span className="mono-label">Daftar lengkap 45 brand dan campaign</span>
+          <button
+            type="button"
+            className="filter-btn"
+            onClick={() => setShowAllBrands((prev) => !prev)}
+          >
+            {showAllBrands ? 'Tutup Daftar' : 'Lihat Semua (45)'}
+          </button>
+        </div>
+
+        {showAllBrands && (
+          <div className="brand-directory__grid">
+            {ALL_BRAND_GROUPS.map((group) => (
+              <div key={group.title} className="brand-directory__col">
+                <h3 className="mono-label brand-directory__title">{group.title}</h3>
+                <ul className="brand-directory__list">
+                  {group.brands.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

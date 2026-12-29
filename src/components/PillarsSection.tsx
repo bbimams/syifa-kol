@@ -51,7 +51,7 @@ export function PillarsSection() {
 
       <div className="pillars__grid">
         {CONTENT_PILLARS.map((pillar) => (
-          <article key={pillar.index} className="pillar-card pillars__anim">
+          <article key={pillar.title} className="pillar-card pillars__anim">
             <div className="pillar-card__frame">
               <img
                 src={pillar.image}
