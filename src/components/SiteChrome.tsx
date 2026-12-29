@@ -10,6 +10,8 @@ interface SiteChromeProps {
   onNavigate: (hash: string) => void;
 }
 
+type NavTheme = 'sage-light' | 'cream' | 'sage-deep';
+
 const NAV_ITEMS = [
   { num: '01', label: 'About', href: '#about' },
   { num: '02', label: 'Brands', href: '#brands' },
@@ -18,8 +20,20 @@ const NAV_ITEMS = [
   { num: '05', label: 'Rates', href: '#rates' },
 ];
 
+const SECTION_THEMES: { id: string; theme: NavTheme; navHref?: string }[] = [
+  { id: 'top', theme: 'sage-light' },
+  { id: 'about', theme: 'cream', navHref: '#about' },
+  { id: 'brands', theme: 'sage-light', navHref: '#brands' },
+  { id: 'pillars', theme: 'sage-deep', navHref: '#pillars' },
+  { id: 'lookbook', theme: 'cream', navHref: '#lookbook' },
+  { id: 'rates', theme: 'sage-light', navHref: '#rates' },
+  { id: 'contact', theme: 'sage-deep' },
+];
+
 export function SiteChrome({ ready, onOpenBooking, onNavigate }: SiteChromeProps) {
   const [navVisible, setNavVisible] = useState(false);
+  const [navTheme, setNavTheme] = useState<NavTheme>('sage-light');
+  const [activeHref, setActiveHref] = useState<string>('');
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const navSlotRef = useRef<HTMLAnchorElement>(null);
@@ -107,6 +121,25 @@ export function SiteChrome({ ready, onOpenBooking, onNavigate }: SiteChromeProps
         )
       : null;
 
+    // Sync navbar surface color & active nav link with section under header
+    const themeTriggers = SECTION_THEMES.map(({ id, theme, navHref }) => {
+      const el = document.getElementById(id);
+      if (!el) return null;
+      return ScrollTrigger.create({
+        trigger: el,
+        start: 'top 64px',
+        end: 'bottom 64px',
+        onEnter: () => {
+          setNavTheme(theme);
+          setActiveHref(navHref || '');
+        },
+        onEnterBack: () => {
+          setNavTheme(theme);
+          setActiveHref(navHref || '');
+        },
+      });
+    }).filter((t): t is ScrollTrigger => t !== null);
+
     const onResize = () => {
       m = getMetrics();
       applyProgress(st.progress);
@@ -116,6 +149,7 @@ export function SiteChrome({ ready, onOpenBooking, onNavigate }: SiteChromeProps
     return () => {
       introTween?.kill();
       st.kill();
+      themeTriggers.forEach((t) => t.kill());
       window.removeEventListener('resize', onResize);
     };
   }, [ready]);
@@ -183,7 +217,7 @@ export function SiteChrome({ ready, onOpenBooking, onNavigate }: SiteChromeProps
 
       <header
         ref={headerRef}
-        className={`chrome ${navVisible ? 'is-visible' : 'is-hidden'}`}
+        className={`chrome chrome--${navTheme} ${navVisible ? 'is-visible' : 'is-hidden'}`}
       >
         <div className="chrome__left">
           <a
@@ -204,7 +238,8 @@ export function SiteChrome({ ready, onOpenBooking, onNavigate }: SiteChromeProps
               <a
                 key={item.href}
                 href={item.href}
-                className="chrome__link"
+                className={`chrome__link ${activeHref === item.href ? 'is-active' : ''}`}
+                aria-current={activeHref === item.href ? 'true' : undefined}
                 onClick={(e) => handleLink(e, item.href)}
               >
                 <RollingText label={item.label} />
