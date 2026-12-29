@@ -61,10 +61,6 @@ export function PillarsSection() {
               />
             </div>
 
-            <div className="pillar-card__meta">
-              <span className="mono-label">{pillar.index}</span>
-            </div>
-
             <h3 className="pillar-card__title">{pillar.title}</h3>
             <p className="pillar-card__desc">{pillar.description}</p>
           </article>
