@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Mail, X } from 'lucide-react';
+import { ArrowUpRight, X } from 'lucide-react';
 import { PROFILE, RATE_PACKAGES } from '../data/portfolio';
 
 interface BookingModalProps {
@@ -10,7 +10,6 @@ interface BookingModalProps {
 
 export function BookingModal({ open, presetPackage, onClose }: BookingModalProps) {
   const [brandName, setBrandName] = useState('');
-  const [contactEmail, setContactEmail] = useState('');
   const [selectedPkg, setSelectedPkg] = useState(presetPackage || RATE_PACKAGES[0].name);
   const [brief, setBrief] = useState('');
 
@@ -37,7 +36,6 @@ export function BookingModal({ open, presetPackage, onClose }: BookingModalProps
     [
       `Halo ${PROFILE.name}, saya ingin diskusi kerja sama.`,
       `Brand: ${brandName || '-'}`,
-      `Email: ${contactEmail || '-'}`,
       `Paket: ${selectedPkg}`,
       `Brief: ${brief || '-'}`,
     ].join('\n');
@@ -46,12 +44,6 @@ export function BookingModal({ open, presetPackage, onClose }: BookingModalProps
     e.preventDefault();
     const url = `https://wa.me/${PROFILE.whatsappNumber}?text=${encodeURIComponent(composeMessage())}`;
     window.open(url, '_blank', 'noopener,noreferrer');
-  };
-
-  const handleEmail = () => {
-    const subject = encodeURIComponent(`Collaboration Inquiry: ${brandName || 'Brand Partner'}`);
-    const body = encodeURIComponent(composeMessage());
-    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -99,21 +91,6 @@ export function BookingModal({ open, presetPackage, onClose }: BookingModalProps
           </div>
 
           <div className="field">
-            <label htmlFor="contact-email" className="mono-label">
-              Work Email
-            </label>
-            <input
-              id="contact-email"
-              type="email"
-              className="field__input"
-              placeholder="team@brand.com"
-              value={contactEmail}
-              onChange={(e) => setContactEmail(e.target.value)}
-              required
-            />
-          </div>
-
-          <div className="field">
             <label htmlFor="package-select" className="mono-label">
               Collaboration Package
             </label>
@@ -148,15 +125,6 @@ export function BookingModal({ open, presetPackage, onClose }: BookingModalProps
             <button type="submit" className="btn-cta btn-cta--umber" style={{ flex: 1 }}>
               <span>Send via WhatsApp</span>
               <ArrowUpRight size={15} aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              className="btn-cta btn-cta--ghost"
-              style={{ flex: 1 }}
-              onClick={handleEmail}
-            >
-              <Mail size={15} aria-hidden="true" />
-              <span>Send via Email</span>
             </button>
           </div>
         </form>

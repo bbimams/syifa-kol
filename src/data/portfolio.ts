@@ -66,7 +66,6 @@ export const PROFILE = {
   tiktokHandle: '@cipuyyceunnah',
   tiktokUrl: 'https://www.tiktok.com/@cipuyyceunnah',
   location: 'Samarinda, Indonesia',
-  email: 'syifazahra2405@gmail.com',
   whatsappNumber: '6281253825506',
   whatsappDisplay: '+62 812-5382-5506',
   role: 'Beauty, Fashion & Lifestyle Creator',

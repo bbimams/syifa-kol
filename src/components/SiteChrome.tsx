@@ -314,7 +314,9 @@ export function SiteChrome({ ready, onOpenBooking, onNavigate }: SiteChromeProps
             Start a Collaboration
           </button>
           <div className="mobile-menu__meta mono-label">
-            <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+            <a href={`https://wa.me/${PROFILE.whatsappNumber}`} target="_blank" rel="noreferrer">
+              {PROFILE.whatsappDisplay}
+            </a>
             <span>{PROFILE.handle}</span>
           </div>
         </div>

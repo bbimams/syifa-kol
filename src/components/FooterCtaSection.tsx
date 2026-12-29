@@ -32,9 +32,9 @@ export function FooterCtaSection({ onOpenBooking }: FooterCtaSectionProps) {
     return () => ctx.revert();
   }, []);
 
-  const handleCopyEmail = async () => {
+  const handleCopyWhatsapp = async () => {
     try {
-      await navigator.clipboard.writeText(PROFILE.email);
+      await navigator.clipboard.writeText(PROFILE.whatsappDisplay);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -62,10 +62,10 @@ export function FooterCtaSection({ onOpenBooking }: FooterCtaSectionProps) {
             <button
               type="button"
               className="btn-cta btn-cta--ghost"
-              onClick={handleCopyEmail}
+              onClick={handleCopyWhatsapp}
             >
               {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
-              <span>{copied ? 'Email Copied' : PROFILE.email}</span>
+              <span>{copied ? 'WhatsApp Copied' : PROFILE.whatsappDisplay}</span>
             </button>
           </div>
         </div>
@@ -94,7 +94,6 @@ export function FooterCtaSection({ onOpenBooking }: FooterCtaSectionProps) {
           <a href={PROFILE.tiktokUrl} target="_blank" rel="noreferrer">
             TikTok {PROFILE.tiktokHandle} ↗
           </a>
-          <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
         </div>
       </div>
     </footer>
