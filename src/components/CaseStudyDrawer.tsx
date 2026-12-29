@@ -58,9 +58,16 @@ export function CaseStudyDrawer({ brand, onClose, onBookSimilar }: CaseStudyDraw
           {brand.logo && (
             <div className="drawer__logo-box">
               <img
+                src="/images/drawer-scenery.jpg"
+                alt=""
+                aria-hidden="true"
+                className="drawer__logo-bg"
+              />
+              <span className="drawer__logo-veil" aria-hidden="true" />
+              <img
                 src={brand.logo}
                 alt={`Logo ${brand.name}`}
-                style={{ height: '3rem', width: 'auto', objectFit: 'contain' }}
+                className="drawer__logo-img"
               />
             </div>
           )}
