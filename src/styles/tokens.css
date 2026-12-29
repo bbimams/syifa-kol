@@ -1,0 +1,116 @@
+@font-face {
+  font-family: "Inter Display";
+  src: url("/fonts/InterDisplay-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter Display";
+  src: url("/fonts/InterDisplay-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter Display";
+  src: url("/fonts/InterDisplay-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter Display";
+  src: url("/fonts/InterDisplay-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter Display";
+  src: url("/fonts/InterDisplay-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter Display";
+  src: url("/fonts/InterDisplay-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Requested Earthy Sage Palette */
+  --sage-light: #d2d8ce;
+  --sage-light-rgb: 210, 216, 206;
+  --cream: #ece4d1;
+  --cream-rgb: 236, 228, 209;
+  --sage-deep: #a6a998;
+  --sage-deep-rgb: 166, 169, 152;
+  --taupe: #9d9488;
+  --taupe-rgb: 157, 148, 136;
+  --umber: #5a4c3f;
+  --umber-rgb: 90, 76, 63;
+  --ink: #1f1f1d;
+  --ink-rgb: 31, 31, 29;
+
+  /* Exact chawanset.com Font Stack */
+  --font-sans: "Inter Display", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Azeret Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid Type Scale inspired by chawanset.com */
+  --font-size-display-xl: clamp(3.75rem, 16.2vw, 17.5rem);
+  --font-size-display-m: clamp(2.85rem, 7.6vw, 7.25rem);
+  --font-size-heading: clamp(2.2rem, 4.6vw, 4.625rem);
+  --font-size-statement: clamp(1.5rem, 2.75vw, 2.75rem);
+  --font-size-body-l: clamp(1.125rem, 1.5vw, 1.5rem);
+  --font-size-body-m: clamp(1rem, 1.2vw, 1.25rem);
+  --font-size-body-s: 1rem;
+  --font-size-nav: 0.875rem;
+  --font-size-button: 0.875rem;
+  --font-size-mono: 0.6875rem;
+
+  /* chawanset.com 15 / 6 / 4 Column Grid */
+  --grid-columns: 15;
+  --grid-margin: 3.25rem;
+  --grid-gutter: 1.25rem;
+  --grid-column: calc(
+    (100vw - 2 * var(--grid-margin) - (-1 + var(--grid-columns)) * var(--grid-gutter)) /
+      var(--grid-columns)
+  );
+  --space-top: 5.75rem;
+  --space-bottom: 2.5rem;
+  --radius-button: 0.625rem;
+  --radius-frame: 0.75rem;
+  --size-button: 2.625rem;
+  --border-hairline: 1px;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --grid-columns: 6;
+    --grid-margin: 2rem;
+    --grid-gutter: 1rem;
+    --space-top: 5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --grid-columns: 4;
+    --grid-margin: 1rem;
+    --grid-gutter: 0.75rem;
+    --space-top: 4.75rem;
+    --space-bottom: 2rem;
+    --radius-button: 0.5rem;
+    --radius-frame: 0.625rem;
+    --size-button: 2.375rem;
+  }
+}
