@@ -66,7 +66,7 @@ export function ProcessRatesSection({ onOpenBooking }: ProcessRatesSectionProps)
 
           <div className="rate-notes">
             <div className="mono-label" style={{ marginBottom: '0.65rem' }}>
-              Ketentuan Kerja Sama
+              Terms &amp; Conditions
             </div>
             <ul className="rate-notes__list">
               {RATE_NOTES.map((note) => (

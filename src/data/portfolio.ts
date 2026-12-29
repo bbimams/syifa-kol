@@ -417,11 +417,12 @@ export const RATE_PACKAGES: RatePackage[] = [
 ];
 
 export const RATE_NOTES = [
-  'Harga sudah termasuk biaya produksi konten.',
-  'Revisi maksimal 1 kali sesuai brief awal.',
-  'Brief, produk, dan detail campaign disampaikan sebelum produksi.',
-  'Jadwal upload disepakati bersama.',
-  'Pembayaran dilakukan sebelum konten diunggah.',
-  'Visit dan transportasi menyesuaikan lokasi dan kesepakatan.',
-  'Konten tambahan di luar kesepakatan dikenakan biaya tambahan.',
+  'Harga masih bisa dinegosiasikan sesuai kebutuhan campaign.',
+  'Harga belum termasuk pajak dan biaya transportasi visit.',
+  'Brief dan konsep konten dapat didiskusikan bersama brand.',
+  'DP 50% setelah kesepakatan, pelunasan maksimal H+7 setelah konten diunggah.',
+  'Konten diunggah maksimal 7 hari setelah produk diterima atau visit dilakukan.',
+  'Revisi maksimal 2 kali, revisi tambahan dikenakan biaya.',
+  'Kerja sama barter menyesuaikan nilai rate card dan kesepakatan.',
+  'Konten untuk ads atau penggunaan komersial tambahan dikenakan biaya terpisah.',
 ];
