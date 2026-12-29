@@ -780,16 +780,17 @@ button:focus-visible .roll__char {
   border-top: 1px solid rgba(var(--ink-rgb), 0.16);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 2rem var(--grid-gutter);
+  gap: 2rem clamp(1.5rem, 3vw, 3rem);
 }
 
 .stat-card__value {
-  font-size: var(--font-size-display-m);
+  font-size: clamp(2.1rem, 4.3vw, 4.5rem);
   font-weight: 800;
   letter-spacing: -0.04em;
-  line-height: 0.94;
+  line-height: 0.96;
   font-variant-numeric: tabular-nums;
-  margin-bottom: 0.65rem;
+  white-space: nowrap;
+  margin-bottom: 0.6rem;
 }
 
 .stat-card__note {
