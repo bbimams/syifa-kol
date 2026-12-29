@@ -52,9 +52,9 @@ export const PROFILE = {
   whatsappNumber: '6281200000000',
   role: 'Beauty, Modest Fashion & Lifestyle KOL',
   heroIntro:
-    'Membuat konten visual yang tenang dan jujur untuk brand skincare, modest fashion, dan lifestyle.',
+    'Bikin konten foto dan video untuk brand fashion modest, kafe, sampai kebutuhan harian.',
   aboutStatement:
-    'Estetika bersih tanpa berlebihan. Setiap kolaborasi dibangun dari cerita harian yang dekat dan selaras dengan identitas brand.',
+    'Gayanya simpel dan rapi. Setiap kerja sama menyesuaikan karakter brand biar tetap enak dilihat.',
   niches: ['Skincare & Beauty', 'Modest Fashion', 'Cafe & Matcha', 'Daily Lifestyle'],
   stats: [
     { value: 3216, suffix: '', display: '3,216', label: 'Instagram Followers' },
@@ -93,8 +93,8 @@ export const BRAND_COLLABORATIONS: BrandCollaboration[] = [
     logo: '/brands/nara-botanical.svg',
     deliverable: 'IG Reels + 3 Stories',
     campaignTitle: 'Morning Calm Serum Routine',
-    summary: 'Konten rutin pagi berdurasi 35 detik dengan fokus tekstur serum, cahaya alami jendela, dan review singkat yang ringan.',
-    outcome: 'Format Reels edukatif & soft-selling',
+    summary: 'Video rutinitas pagi 35 detik yang menyorot tekstur serum dan cara pakainya sehari-hari.',
+    outcome: 'Format Reels edukatif',
     isSample: true,
   },
   {
@@ -105,8 +105,8 @@ export const BRAND_COLLABORATIONS: BrandCollaboration[] = [
     logo: '/brands/kala-modest.svg',
     deliverable: 'Carousel 6 Slide + Reels',
     campaignTitle: 'Linen Days Lookbook',
-    summary: 'Styling tiga tampilan modest bernuansa sage dan krem untuk acara kasual maupun pertemuan siang.',
-    outcome: 'Visual editorial serasi dengan warna koleksi',
+    summary: 'Tiga padu padan busana modest warna sage dan krem untuk acara santai maupun pertemuan siang.',
+    outcome: 'Serasi dengan palet koleksi',
     isSample: true,
   },
   {
@@ -117,8 +117,8 @@ export const BRAND_COLLABORATIONS: BrandCollaboration[] = [
     logo: '/brands/sora-matcha.svg',
     deliverable: 'IG Reels + Tag Lokasi',
     campaignTitle: 'Slow Weekend Visit',
-    summary: 'Ulasan suasana kafe, proses penyajian iced matcha latte, serta rekomendasi menu favorit untuk akhir pekan.',
-    outcome: 'Mendorong kunjungan lokal & saves tinggi',
+    summary: 'Cerita suasana kafe dan menu iced matcha favorit untuk kunjungan akhir pekan.',
+    outcome: 'Dorong kunjungan lokal',
     isSample: true,
   },
   {
@@ -129,8 +129,8 @@ export const BRAND_COLLABORATIONS: BrandCollaboration[] = [
     logo: '/brands/luma-skin.svg',
     deliverable: 'Feed Photo + Story Link',
     campaignTitle: 'Barrier Care Essentials',
-    summary: 'Pendekatan clean-beauty untuk peluncuran pelembap harian dengan penekanan pada kenyamanan kulit sensitif.',
-    outcome: 'Konsep minimal yang mudah diadaptasi ke iklan',
+    summary: 'Foto dan ulasan pelembap harian untuk kulit sensitif saat peluncuran produk.',
+    outcome: 'Mudah dipakai ulang untuk iklan',
     isSample: true,
   },
   {
@@ -141,8 +141,8 @@ export const BRAND_COLLABORATIONS: BrandCollaboration[] = [
     logo: '/brands/sejenak-living.svg',
     deliverable: 'IG Reels + 2 Stories',
     campaignTitle: 'Quiet Desk Corner',
-    summary: 'Penataan sudut meja kerja bernuansa earthy dengan produk keramik, lilin aroma, dan linen harian.',
-    outcome: 'Storytelling hangat & relevan bagi audiens muda',
+    summary: 'Menata sudut meja kerja dengan keramik, lilin aroma, dan kain linen.',
+    outcome: 'Visual dekat dengan keseharian',
     isSample: true,
   },
   {
@@ -153,8 +153,8 @@ export const BRAND_COLLABORATIONS: BrandCollaboration[] = [
     logo: '/brands/ruang-kopi.svg',
     deliverable: 'Carousel + Story Poll',
     campaignTitle: 'Afternoon Coffee Ritual',
-    summary: 'Dokumentasi kunjungan sore hari dengan sentuhan fotografi analog lembut dan interaksi tanya-jawab singkat.',
-    outcome: 'Interaksi organik kuat di Instagram Stories',
+    summary: 'Foto kunjungan sore plus tanya-jawab singkat di Instagram Stories.',
+    outcome: 'Balasan organik tinggi di Stories',
     isSample: true,
   },
   {
@@ -165,8 +165,8 @@ export const BRAND_COLLABORATIONS: BrandCollaboration[] = [
     logo: '/brands/tara-atelier.svg',
     deliverable: 'Editorial Lookbook',
     campaignTitle: 'Everyday Earthy Tote',
-    summary: 'Pemotretan tas kulit cokelat tua sebagai aksen outfit netral untuk kebutuhan harian maupun bekerja.',
-    outcome: 'Aset visual siap pakai untuk katalog brand',
+    summary: 'Pemotretan tas kulit cokelat tua bersama outfit netral harian.',
+    outcome: 'Siap dipakai untuk katalog brand',
     isSample: true,
   },
   {
@@ -177,8 +177,8 @@ export const BRAND_COLLABORATIONS: BrandCollaboration[] = [
     logo: '/brands/embun-glow.svg',
     deliverable: 'Reels Try-On + Link',
     campaignTitle: 'Soft Natural Tint',
-    summary: 'Video swatch dan pemakaian sehari-hari tanpa filter berlebihan agar warna asli produk terlihat jujur.',
-    outcome: 'Ulasan transparan membangun kepercayaan audiens',
+    summary: 'Swatch dan pemakaian harian tanpa filter berat biar warna asli produk kelihatan jelas.',
+    outcome: 'Review jujur dan mudah dipercaya',
     isSample: true,
   },
 ];
@@ -189,27 +189,27 @@ export const CONTENT_PILLARS: ContentPillar[] = [
     title: 'Editorial & Muse',
     subtitle: 'Studio & Campaign',
     description:
-      'Pemotretan studio, busana adat dan modern, serta kampanye visual yang rapi dan berkarakter.',
+      'Sesi foto studio dan busana adat maupun modern untuk kebutuhan katalog atau kampanye.',
     image: '/images/pillar-beauty.jpg',
-    alt: 'Syifa Zahra dalam pemotretan editorial studio bernuansa sage',
+    alt: 'Syifa Zahra dalam pemotretan studio bernuansa sage',
   },
   {
     index: '02',
     title: 'Modest Fashion',
     subtitle: 'Daily & Occasion',
     description:
-      'Inspirasi OOTD hijab, padu padan warna netral dan pastel, serta styling praktis untuk keseharian.',
+      'Padu padan hijab dan pakaian harian yang mudah diikuti untuk acara santai maupun formal.',
     image: '/images/pillar-fashion.jpg',
-    alt: 'Syifa Zahra dalam outfit modest bernuansa krem dan putih',
+    alt: 'Syifa Zahra memakai outfit modest krem dan putih',
   },
   {
     index: '03',
     title: 'Lifestyle & Cafe',
     subtitle: 'Daily Stories',
     description:
-      'Kunjungan kafe, momen outdoor, dan storytelling ringan yang terasa dekat dengan audiens.',
+      'Cerita kunjungan kafe dan aktivitas luar ruang dengan gaya santai.',
     image: '/images/pillar-lifestyle.jpg',
-    alt: 'Syifa Zahra di luar ruangan dengan gaya kasual netral',
+    alt: 'Syifa Zahra di luar ruang dengan gaya kasual netral',
   },
 ];
 
@@ -264,22 +264,22 @@ export const PROCESS_STEPS = [
   {
     num: '01',
     title: 'Brief & Alignment',
-    desc: 'Diskusi objektif kampanye, key message, jadwal tayang, serta nuansa visual agar sesuai karakter brand.',
+    desc: 'Bahas tujuan konten, pesan utama, dan jadwal tayang bareng brand.',
   },
   {
     num: '02',
     title: 'Concept & Moodboard',
-    desc: 'Penyusunan alur cerita singkat, arah outfit/warna, serta daftar shot sebelum produksi dimulai.',
+    desc: 'Susun alur cerita, pilihan outfit, dan daftar shot sebelum ambil gambar.',
   },
   {
     num: '03',
     title: 'Production & Review',
-    desc: 'Pengambilan foto atau video dengan cahaya natural, proses editing bersih, dan sesi approval draf.',
+    desc: 'Ambil foto atau video, edit rapi seperlunya, lalu kirim draf untuk dicek.',
   },
   {
     num: '04',
     title: 'Publish & Recap',
-    desc: 'Unggah sesuai jadwal, optimasi tag & tautan brand, serta laporan performa kampanye setelah tayang.',
+    desc: 'Tayang sesuai jadwal, pasang tag brand, lalu kirim ringkasan hasilnya.',
   },
 ];
 
@@ -293,13 +293,13 @@ export const RATE_PACKAGES: RatePackage[] = [
   {
     code: 'PKG 02',
     name: 'Feed Photo / Carousel',
-    deliverables: 'Up to 6 slides · Editorial retouch · Caption copy',
+    deliverables: 'Up to 6 slides · Natural retouch · Caption copy',
     priceLabel: 'On Request',
   },
   {
     code: 'PKG 03',
     name: 'Instagram Reels',
-    deliverables: '30–45s vertical video · Natural lighting · Revision',
+    deliverables: '30-45s vertical video · Natural lighting · Revision',
     priceLabel: 'On Request',
   },
   {

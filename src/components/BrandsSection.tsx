@@ -59,8 +59,7 @@ export function BrandsSection({ onSelectBrand }: BrandsSectionProps) {
           <h2 className="brands__heading brands__anim">Brands Collaborated</h2>
         </div>
         <p className="brands__lead brands__anim">
-          Kolaborasi lintas skincare, modest fashion, kafe, dan lifestyle. Klik logo brand
-          untuk membuka ringkasan kampanye.
+          Klik logo untuk melihat ringkasan kampanye.
         </p>
       </div>
 

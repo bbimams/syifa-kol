@@ -80,7 +80,7 @@ export function ProfileSection() {
         <div className="profile__text-col">
           <p className="profile__statement profile__anim">{PROFILE.aboutStatement}</p>
           <p className="profile__bio profile__anim">
-            Berbasis di Indonesia, {PROFILE.name} (
+            Aktif berbagi foto dan cerita harian lewat{' '}
             <a
               href={PROFILE.instagramUrl}
               target="_blank"
@@ -89,8 +89,7 @@ export function ProfileSection() {
             >
               {PROFILE.handle}
             </a>
-            ) berfokus pada visual minimalis bernuansa sage, krem, dan earthy dengan cahaya
-            lembut serta copy yang ringan.
+            , mulai dari padu padan hijab, sesi foto studio, sampai kunjungan kafe.
           </p>
 
           <div className="profile__tags profile__anim">

@@ -138,7 +138,7 @@ export function BookingModal({ open, presetPackage, onClose }: BookingModalProps
             <textarea
               id="campaign-brief"
               className="field__input field__textarea"
-              placeholder="Ceritakan produk, target tayang, dan deliverables yang dibutuhkan."
+              placeholder="Tulis jenis produk, jadwal tayang, dan format konten yang diminta."
               value={brief}
               onChange={(e) => setBrief(e.target.value)}
             />

@@ -50,8 +50,8 @@ export function FooterCtaSection({ onOpenBooking }: FooterCtaSectionProps) {
             Let&apos;s Craft Something Calm &amp; Lasting.
           </h2>
           <p className="footer-cta__text footer-cta__anim">
-            Terbuka untuk endorsement, campaign launch, paid partnership, dan event visit.
-            Kirim brief singkat atau minta full media kit.
+            Terbuka untuk endorsement, peluncuran produk, atau kunjungan event. Kirim
+            rincian singkatnya lewat form di sini.
           </p>
 
           <div className="footer-cta__actions footer-cta__anim">
