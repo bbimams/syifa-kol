@@ -305,27 +305,58 @@ button:focus-visible .roll__char {
   right: var(--grid-margin);
 }
 
-/* Fixed Chrome Navigation */
+/* Fixed Morphing Wordmark (Hero -> Navbar on scroll) */
+.morph-wordmark {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 110;
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: clamp(3.15rem, 10.2vw, 13rem);
+  line-height: 0.88;
+  letter-spacing: -0.032em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+  transform-origin: top left;
+  will-change: transform, opacity;
+  opacity: 0;
+  visibility: hidden;
+  transition: color 0.25s ease;
+}
+
+.morph-wordmark:hover {
+  color: var(--umber);
+}
+
+/* Fixed Chrome Navigation (hidden at scroll top, fades in as wordmark docks) */
 .chrome {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 100;
-  padding: 1.15rem var(--grid-margin);
+  padding: 1rem var(--grid-margin);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  pointer-events: none;
-  transition: background-color 0.35s ease, backdrop-filter 0.35s ease, border-color 0.35s ease;
-  border-bottom: 1px solid transparent;
-}
-
-.chrome.is-scrolled {
-  background-color: rgba(var(--sage-light-rgb), 0.78);
+  background-color: rgba(var(--sage-light-rgb), 0.86);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom-color: rgba(var(--ink-rgb), 0.09);
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.09);
+  opacity: 0;
+  transform: translateY(-14px);
+  pointer-events: none;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chrome.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 .chrome__left,
@@ -333,31 +364,18 @@ button:focus-visible .roll__char {
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  pointer-events: auto;
 }
 
-.chrome__mark {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  color: var(--ink);
-  transition: color 0.25s ease;
-}
-
-.chrome__mark:hover {
-  color: var(--umber);
-}
-
-.chrome__mark-svg {
-  width: 2.35rem;
-  height: 2.35rem;
-}
-
-.chrome__handle {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-mono);
-  letter-spacing: 0.04em;
+.chrome__wordmark-slot {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: 1.25rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
+  white-space: nowrap;
+  visibility: hidden;
 }
 
 .chrome__nav {
@@ -495,21 +513,22 @@ button:focus-visible .roll__char {
 /* 01 HERO */
 .hero {
   min-height: 100svh;
-  padding-top: 4.5rem;
-  padding-bottom: 1.25rem;
+  padding-top: 2rem;
+  padding-bottom: 1.5rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.9rem;
+  gap: 1rem;
   overflow: clip;
 }
 
 .hero__title-wrap {
   width: 100%;
-  margin-top: 0.2rem;
+  margin-top: 0;
 }
 
 .hero__title {
+  display: inline-block;
   font-family: var(--font-sans);
   font-weight: 900;
   font-size: clamp(3.15rem, 10.2vw, 13rem);
@@ -518,6 +537,12 @@ button:focus-visible .roll__char {
   text-transform: uppercase;
   color: var(--ink);
   white-space: nowrap;
+}
+
+.hero__title--anchor {
+  visibility: hidden;
+  user-select: none;
+  pointer-events: none;
 }
 
 .hero__subbar {
@@ -633,12 +658,12 @@ button:focus-visible .roll__char {
 @media (max-width: 720px) {
   .hero {
     min-height: auto;
-    padding-top: 5.25rem;
+    padding-top: 1.5rem;
   }
 
-  .hero__title {
-    font-size: clamp(3.15rem, 19vw, 5.25rem);
-    white-space: normal;
+  .hero__title,
+  .morph-wordmark {
+    font-size: clamp(3rem, 15.5vw, 5.25rem);
   }
 
   .hero__intro-col,
@@ -1512,6 +1537,20 @@ button:focus-visible .roll__char {
 
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
+  .morph-wordmark {
+    display: none;
+  }
+
+  .hero__title--anchor {
+    visibility: visible;
+    pointer-events: auto;
+    user-select: auto;
+  }
+
+  .chrome__wordmark-slot {
+    visibility: visible;
+  }
+
   *,
   *::before,
   *::after {

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap, prefersReducedMotion } from '../lib/motion';
 import { PROFILE } from '../data/portfolio';
-import { SealMark } from './SealMark';
 
 interface AppLoaderProps {
   onDone: () => void;
@@ -9,7 +8,7 @@ interface AppLoaderProps {
 
 export function AppLoader({ onDone }: AppLoaderProps) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const sealRef = useRef<HTMLDivElement>(null);
+  const wordRef = useRef<HTMLDivElement>(null);
   const [pct, setPct] = useState(0);
 
   useEffect(() => {
@@ -32,30 +31,30 @@ export function AppLoader({ onDone }: AppLoaderProps) {
 
       tl.to(counter, {
         value: 100,
-        duration: 0.95,
+        duration: 0.85,
         ease: 'power2.inOut',
         onUpdate: () => setPct(Math.round(counter.value)),
       })
         .fromTo(
-          sealRef.current,
-          { scale: 0.88, opacity: 0.4, rotation: -8 },
-          { scale: 1, opacity: 1, rotation: 0, duration: 0.75, ease: 'power3.out' },
+          wordRef.current,
+          { y: 18, opacity: 0.25 },
+          { y: 0, opacity: 1, duration: 0.65, ease: 'power3.out' },
           0,
         )
-        .to(sealRef.current, {
-          y: -18,
+        .to(wordRef.current, {
+          y: -16,
           opacity: 0,
-          duration: 0.3,
+          duration: 0.26,
           ease: 'power2.in',
         })
         .to(
           el,
           {
             clipPath: 'inset(0 0 100% 0)',
-            duration: 0.72,
+            duration: 0.65,
             ease: 'power4.inOut',
           },
-          '-=0.1',
+          '-=0.08',
         );
     }, rootRef);
 
@@ -70,8 +69,17 @@ export function AppLoader({ onDone }: AppLoaderProps) {
       aria-hidden="true"
     >
       <span className="app-loader__meta app-loader__meta--left">{PROFILE.name}</span>
-      <div ref={sealRef} className="app-loader__seal">
-        <SealMark monogram={PROFILE.monogram} className="chrome__mark-svg" />
+      <div
+        ref={wordRef}
+        style={{
+          fontFamily: 'var(--font-sans)',
+          fontWeight: 900,
+          fontSize: 'clamp(1.75rem, 4vw, 3rem)',
+          letterSpacing: '-0.03em',
+          textTransform: 'uppercase',
+        }}
+      >
+        {PROFILE.wordmark}
       </div>
       <span className="app-loader__meta app-loader__meta--right">
         {String(pct).padStart(3, '0')}%

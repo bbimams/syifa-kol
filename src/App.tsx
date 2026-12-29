@@ -75,6 +75,7 @@ export default function App() {
       </div>
 
       <SiteChrome
+        ready={loaderDone}
         onOpenBooking={() => handleOpenBooking()}
         onNavigate={handleNavigate}
       />

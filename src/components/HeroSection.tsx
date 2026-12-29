@@ -18,27 +18,20 @@ export function HeroSection({ ready, onOpenBooking, onNavigate }: HeroSectionPro
     if (prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
-      gsap.from('.hero__reveal', {
-        yPercent: 108,
-        duration: 0.95,
-        ease: 'power4.out',
-        stagger: 0.08,
-      });
-
       gsap.from('.hero__fade', {
         y: 20,
         opacity: 0,
         duration: 0.85,
         ease: 'power3.out',
         stagger: 0.09,
-        delay: 0.16,
+        delay: 0.12,
       });
 
       gsap.from('.hero__portrait-frame', {
         clipPath: 'inset(12% 0% 0% 0% round 12px)',
         duration: 1.05,
         ease: 'power4.out',
-        delay: 0.1,
+        delay: 0.08,
       });
 
       if (portraitRef.current) {
@@ -63,10 +56,9 @@ export function HeroSection({ ready, onOpenBooking, onNavigate }: HeroSectionPro
     <section id="top" ref={sectionRef} className="section-shell bg-sage-light hero">
       <div>
         <div className="hero__title-wrap">
-          <h1 className="hero__title">
-            <span className="mask-line">
-              <span className="mask-inner hero__reveal">{PROFILE.wordmark}</span>
-            </span>
+          {/* Invisible layout anchor used by the fixed morphing wordmark in SiteChrome */}
+          <h1 id="hero-wordmark-anchor" className="hero__title hero__title--anchor">
+            {PROFILE.wordmark}
           </h1>
         </div>
 

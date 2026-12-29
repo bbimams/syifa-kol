@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
-import { gsap } from '../lib/motion';
-import { SealMark } from './SealMark';
+import { gsap, prefersReducedMotion, ScrollTrigger } from '../lib/motion';
 import { RollingText } from './RollingText';
 
 interface SiteChromeProps {
+  ready: boolean;
   onOpenBooking: () => void;
   onNavigate: (hash: string) => void;
 }
@@ -18,17 +18,110 @@ const NAV_ITEMS = [
   { num: '05', label: 'Rates', href: '#rates' },
 ];
 
-export function SiteChrome({ onOpenBooking, onNavigate }: SiteChromeProps) {
-  const [scrolled, setScrolled] = useState(false);
+export function SiteChrome({ ready, onOpenBooking, onNavigate }: SiteChromeProps) {
+  const [navVisible, setNavVisible] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const navSlotRef = useRef<HTMLAnchorElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const morphRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    if (!ready) return;
+
+    const header = headerRef.current;
+    const navSlot = navSlotRef.current;
+    const morphEl = morphRef.current;
+    const heroAnchor = document.getElementById('hero-wordmark-anchor');
+    const heroSection = document.getElementById('top');
+
+    if (!header || !navSlot || !morphEl || !heroAnchor || !heroSection) return;
+
+    if (prefersReducedMotion()) {
+      const onScroll = () => setNavVisible(window.scrollY > 140);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      return () => window.removeEventListener('scroll', onScroll);
+    }
+
+    // Measure start (Hero wordmark resting box at scrollY=0) and end (Navbar top-left slot)
+    const getMetrics = () => {
+      const prevTransform = morphEl.style.transform;
+      morphEl.style.transform = 'none';
+
+      const morphRect = morphEl.getBoundingClientRect();
+      const heroRect = heroAnchor.getBoundingClientRect();
+      const slotRect = navSlot.getBoundingClientRect();
+
+      const headerIsHidden = !header.classList.contains('is-visible');
+      const hiddenOffset = headerIsHidden ? 14 : 0;
+
+      const startX = heroRect.left;
+      const startY = heroRect.top + window.scrollY;
+      const startScale = morphRect.width > 0 ? heroRect.width / morphRect.width : 1;
+
+      const endScale = morphRect.width > 0 ? slotRect.width / morphRect.width : 0.16;
+      const targetSlotTop = slotRect.top + hiddenOffset;
+      const endX = slotRect.left;
+      const endY = targetSlotTop + (slotRect.height - morphRect.height * endScale) / 2;
+
+      morphEl.style.transform = prevTransform;
+      return { startX, startY, startScale, endX, endY, endScale };
+    };
+
+    let m = getMetrics();
+
+    const applyProgress = (p: number) => {
+      const clamped = Math.max(0, Math.min(1, p));
+      const eased = 1 - Math.pow(1 - clamped, 2);
+      const x = m.startX + (m.endX - m.startX) * eased;
+      const y = m.startY + (m.endY - m.startY) * eased;
+      const scale = m.startScale + (m.endScale - m.startScale) * eased;
+      gsap.set(morphEl, { x, y, scale, force3D: true, opacity: 1, visibility: 'visible' });
+      const heroSubbar = heroSection.querySelector<HTMLElement>('.hero__subbar');
+      if (heroSubbar) {
+        heroSubbar.style.opacity = String(Math.max(0, 1 - clamped * 2.4));
+      }
+      setNavVisible(clamped > 0.62);
+    };
+
+    const st = ScrollTrigger.create({
+      trigger: heroSection,
+      start: 'top top',
+      end: '+=280',
+      scrub: true,
+      onUpdate: (self) => applyProgress(self.progress),
+      onRefresh: (self) => {
+        m = getMetrics();
+        applyProgress(self.progress);
+      },
+    });
+
+    // Apply immediately on mount
+    applyProgress(st.progress);
+
+    // Subtle entrance on inner span so it never fights ScrollTrigger transform
+    const inner = morphEl.firstElementChild;
+    const introTween = inner
+      ? gsap.fromTo(
+          inner,
+          { yPercent: 32, opacity: 0 },
+          { yPercent: 0, opacity: 1, duration: 0.75, ease: 'power4.out' },
+        )
+      : null;
+
+    const onResize = () => {
+      m = getMetrics();
+      applyProgress(st.progress);
+    };
+    window.addEventListener('resize', onResize);
+
+    return () => {
+      introTween?.kill();
+      st.kill();
+      window.removeEventListener('resize', onResize);
+    };
+  }, [ready]);
 
   useEffect(() => {
     const menuEl = menuRef.current;
@@ -80,16 +173,31 @@ export function SiteChrome({ onOpenBooking, onNavigate }: SiteChromeProps) {
 
   return (
     <>
-      <header className={`chrome ${scrolled ? 'is-scrolled' : ''}`}>
+      {/* Single morphing wordmark that starts huge in Hero and flies into the Navbar */}
+      <a
+        ref={morphRef}
+        href="#top"
+        className="morph-wordmark"
+        aria-label={`${PROFILE.name}, back to top`}
+        onClick={(e) => handleLink(e, '#top')}
+      >
+        <span style={{ display: 'inline-block' }}>{PROFILE.wordmark}</span>
+      </a>
+
+      <header
+        ref={headerRef}
+        className={`chrome ${navVisible ? 'is-visible' : 'is-hidden'}`}
+      >
         <div className="chrome__left">
           <a
+            ref={navSlotRef}
             href="#top"
-            className="chrome__mark"
-            aria-label={`${PROFILE.name}, back to top`}
+            className="chrome__wordmark-slot"
+            aria-hidden="true"
+            tabIndex={-1}
             onClick={(e) => handleLink(e, '#top')}
           >
-            <SealMark monogram={PROFILE.monogram} className="chrome__mark-svg" />
-            <span className="chrome__handle">{PROFILE.handle}</span>
+            {PROFILE.wordmark}
           </a>
         </div>
 
