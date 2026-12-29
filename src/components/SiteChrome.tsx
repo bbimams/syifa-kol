@@ -44,7 +44,7 @@ export function SiteChrome({ ready, onOpenBooking, onNavigate }: SiteChromeProps
       return () => window.removeEventListener('scroll', onScroll);
     }
 
-    // Measure start (Hero wordmark resting box at scrollY=0) and end (Navbar top-left slot)
+    // Measure start (Hero wordmark resting box at scrollY=0) and end (exact vertical center of header)
     const getMetrics = () => {
       const prevTransform = morphEl.style.transform;
       morphEl.style.transform = 'none';
@@ -53,17 +53,14 @@ export function SiteChrome({ ready, onOpenBooking, onNavigate }: SiteChromeProps
       const heroRect = heroAnchor.getBoundingClientRect();
       const slotRect = navSlot.getBoundingClientRect();
 
-      const headerIsHidden = !header.classList.contains('is-visible');
-      const hiddenOffset = headerIsHidden ? 14 : 0;
-
       const startX = heroRect.left;
       const startY = heroRect.top + window.scrollY;
       const startScale = morphRect.width > 0 ? heroRect.width / morphRect.width : 1;
 
       const endScale = morphRect.width > 0 ? slotRect.width / morphRect.width : 0.16;
-      const targetSlotTop = slotRect.top + hiddenOffset;
       const endX = slotRect.left;
-      const endY = targetSlotTop + (slotRect.height - morphRect.height * endScale) / 2;
+      // Use header.offsetHeight (unaffected by CSS translateY transition) for true vertical center
+      const endY = header.offsetHeight / 2 - (morphRect.height * endScale) / 2;
 
       morphEl.style.transform = prevTransform;
       return { startX, startY, startScale, endX, endY, endScale };
@@ -181,7 +178,7 @@ export function SiteChrome({ ready, onOpenBooking, onNavigate }: SiteChromeProps
         aria-label={`${PROFILE.name}, back to top`}
         onClick={(e) => handleLink(e, '#top')}
       >
-        <span style={{ display: 'inline-block' }}>{PROFILE.wordmark}</span>
+        <span className="morph-wordmark__inner">{PROFILE.wordmark}</span>
       </a>
 
       <header

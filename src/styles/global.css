@@ -311,11 +311,12 @@ button:focus-visible .roll__char {
   top: 0;
   left: 0;
   z-index: 110;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   font-family: var(--font-sans);
   font-weight: 900;
   font-size: clamp(3.15rem, 10.2vw, 13rem);
-  line-height: 0.88;
+  line-height: 1;
   letter-spacing: -0.032em;
   text-transform: uppercase;
   color: var(--ink);
@@ -325,6 +326,11 @@ button:focus-visible .roll__char {
   opacity: 0;
   visibility: hidden;
   transition: color 0.25s ease;
+}
+
+.morph-wordmark__inner {
+  display: block;
+  line-height: 1;
 }
 
 .morph-wordmark:hover {
@@ -532,7 +538,7 @@ button:focus-visible .roll__char {
   font-family: var(--font-sans);
   font-weight: 900;
   font-size: clamp(3.15rem, 10.2vw, 13rem);
-  line-height: 0.88;
+  line-height: 1;
   letter-spacing: -0.032em;
   text-transform: uppercase;
   color: var(--ink);
